@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "PricelistItem": {
+      "title": "PricelistItem",
+      "description": "A single pricelist item in the store",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "popular": { "type": "boolean" },
+        "notAvailable": { "type": "boolean" }
+      },
+      "required": ["id", "name", "price", "category", "subcategory"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "A subcategory or group of items in the store",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "desc": { "type": "string" },
+        "badge": { "type": "string" },
+        "category": { "type": "string" },
+        "comingSoon": { "type": "boolean" },
+        "icon": { "type": "string" }
+      },
+      "required": ["id", "name", "desc", "badge", "category"]
+    },
+    "ServiceType": {
+      "title": "ServiceType",
+      "description": "A service type option in the store",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global store settings, announcements, and popup config",
+      "type": "object",
+      "properties": {
+        "announcement": { "type": "string" },
+        "popupTitle": { "type": "string" },
+        "popupMessage": { "type": "string" },
+        "isPopupEnabled": { "type": "boolean" }
+      },
+      "required": ["announcement", "popupTitle", "popupMessage", "isPopupEnabled"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Registered admin credentials check",
+      "type": "object",
+      "properties": {
+        "passcode": { "type": "string" }
+      },
+      "required": ["passcode"]
+    }
+  },
+  "firestore": {
+    "items/{itemId}": {
+      "schema": "PricelistItem",
+      "description": "Collection of pricelist items"
+    },
+    "subcategories/{subcategoryId}": {
+      "schema": "Category",
+      "description": "Collection of store subcategories"
+    },
+    "service_types/{serviceTypeId}": {
+      "schema": "ServiceType",
+      "description": "Collection of store service types"
+    },
+    "settings/{settingsId}": {
+      "schema": "Settings",
+      "description": "Collection containing global app settings"
+    },
+    "admins/{adminId}": {
+      "schema": "Admin",
+      "description": "Registered admins validation"
+    }
+  }
+}
